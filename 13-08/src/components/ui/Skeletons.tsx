@@ -71,13 +71,6 @@ export function MovieSectionSkeleton({
 export function MovieDetailSkeleton() {
   return (
     <div className="min-h-screen bg-background pt-16">
-      {/* Video Section Skeleton */}
-      <section className="bg-secondary">
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          <div className="relative aspect-video rounded-lg overflow-hidden bg-muted-foreground animate-pulse" />
-        </div>
-      </section>
-
       {/* Movie Info Section Skeleton */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:flex-row gap-8">
