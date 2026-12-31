@@ -1,14 +1,8 @@
 import Link from "next/link";
 import MovieSection from "@/components/movies/MovieSection";
-import {
-  getMovieCreditData,
-  getMovieDetailData,
-  getMovieVideoData,
-  getSimilarMovies,
-} from "@/lib/api";
+import { getMovieCreditData, getMovieDetailData } from "@/lib/api";
 import MovieDetailPoster from "@/components/movies/MovieDetailPoster";
 import { formatMinutesToHourMin } from "@/lib/utils";
-import ScrollTop from "@/components/ui/ScrollTop";
 import { Suspense } from "react";
 import MovieVideoSection from "@/components/movies/MovieVideoSection";
 import {
@@ -16,6 +10,19 @@ import {
   MovieVideoSectionSkeleton,
 } from "@/components/ui/Skeletons";
 import MovieRelatedSection from "@/components/movies/MovieRelatedSection";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const [movie] = await Promise.all([getMovieDetailData(id)]);
+
+  return {
+    title: `Wave - ${movie.title}`,
+  };
+}
 
 export default async function MovieDetailPage({
   params,
